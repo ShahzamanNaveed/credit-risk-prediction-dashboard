@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Raw and large dataset files (per project guidelines)
+data/
+home-credit-default-risk/
+*.zip
+
+# Course handout / local reference files
+DS_Final_Project.pdf
+Instructions.txt
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS metadata
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# IDE settings
+.vscode/
+.idea/
