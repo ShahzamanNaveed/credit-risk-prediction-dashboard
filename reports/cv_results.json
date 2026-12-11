@@ -1,0 +1,57 @@
+{
+  "Vanilla Logistic Regression (C=1e4, balanced)": {
+    "cv_mean_roc_auc": 0.74913,
+    "cv_std_roc_auc": 0.00621,
+    "fold_scores": [
+      0.75334,
+      0.7377,
+      0.7489,
+      0.74995,
+      0.75576
+    ]
+  },
+  "L2 Ridge Logistic Regression (C=10.0, balanced)": {
+    "cv_mean_roc_auc": 0.74913,
+    "cv_std_roc_auc": 0.00621,
+    "fold_scores": [
+      0.75334,
+      0.7377,
+      0.7489,
+      0.74995,
+      0.75576
+    ]
+  },
+  "L1 Lasso Logistic Regression (C=0.05, balanced)": {
+    "cv_mean_roc_auc": 0.74979,
+    "cv_std_roc_auc": 0.00618,
+    "fold_scores": [
+      0.75394,
+      0.73832,
+      0.74999,
+      0.75045,
+      0.75625
+    ]
+  },
+  "Decision Tree (max_depth=6, balanced)": {
+    "cv_mean_roc_auc": 0.72306,
+    "cv_std_roc_auc": 0.00447,
+    "fold_scores": [
+      0.72832,
+      0.71542,
+      0.72292,
+      0.722,
+      0.72662
+    ]
+  },
+  "Random Forest (150 trees, max_depth=12, balanced)": {
+    "cv_mean_roc_auc": 0.74995,
+    "cv_std_roc_auc": 0.00617,
+    "fold_scores": [
+      0.75422,
+      0.73855,
+      0.75391,
+      0.74828,
+      0.7548
+    ]
+  }
+}
