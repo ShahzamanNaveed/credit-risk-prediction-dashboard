@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import OneHotEncoder, RobustScaler, TargetEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler, TargetEncoder
 
 
 ENGINEERED_FEATURES = [
@@ -68,7 +68,7 @@ def build_preprocessor(X_sample: pd.DataFrame, high_card_threshold: int = 10) ->
 
     preprocessor = ColumnTransformer(
         transformers=[
-            ('num', RobustScaler(), num_cols),
+            ('num', StandardScaler(), num_cols),
             (
                 'low_card_ohe',
                 OneHotEncoder(handle_unknown='ignore', drop='if_binary', sparse_output=False),
