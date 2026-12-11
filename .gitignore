@@ -5,6 +5,7 @@ env/
 
 # Raw and large dataset files (per project guidelines)
 data/
+models/
 home-credit-default-risk/
 *.zip
 
