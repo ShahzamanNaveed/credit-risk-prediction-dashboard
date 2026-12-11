@@ -2,6 +2,8 @@
 
 import numpy as np
 import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, RobustScaler, TargetEncoder
 
 
 ENGINEERED_FEATURES = [
@@ -43,3 +45,42 @@ def engineer_domain_features(df: pd.DataFrame) -> pd.DataFrame:
     )
 
     return out
+
+
+def split_feature_types(df: pd.DataFrame, high_card_threshold: int = 10):
+    """Partition feature columns into numeric, low-cardinality, and high-cardinality lists."""
+    ignore_cols = {'SK_ID_CURR', 'TARGET'}
+    feature_cols = [c for c in df.columns if c not in ignore_cols]
+
+    cat_cols = df[feature_cols].select_dtypes(include=['object', 'string', 'category']).columns.tolist()
+    low_card_cols = [c for c in cat_cols if df[c].nunique() <= high_card_threshold]
+    high_card_cols = [c for c in cat_cols if df[c].nunique() > high_card_threshold]
+    num_cols = [c for c in feature_cols if c not in cat_cols]
+
+    return num_cols, low_card_cols, high_card_cols
+
+
+def build_preprocessor(X_sample: pd.DataFrame, high_card_threshold: int = 10) -> ColumnTransformer:
+    """Build an unfitted leak-free ColumnTransformer (OHE + in-fold TargetEncoder + RobustScaler)."""
+    num_cols, low_card_cols, high_card_cols = split_feature_types(
+        X_sample, high_card_threshold=high_card_threshold
+    )
+
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ('num', RobustScaler(), num_cols),
+            (
+                'low_card_ohe',
+                OneHotEncoder(handle_unknown='ignore', drop='if_binary', sparse_output=False),
+                low_card_cols,
+            ),
+            (
+                'high_card_target',
+                TargetEncoder(cv=5, smooth='auto', target_type='binary', random_state=42),
+                high_card_cols,
+            ),
+        ],
+        remainder='drop',
+        verbose_feature_names_out=False,
+    )
+    return preprocessor
