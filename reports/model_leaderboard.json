@@ -1,0 +1,57 @@
+[
+  {
+    "Model Name":"Random Forest (150 trees, max_depth=12, balanced)",
+    "5-Fold CV ROC-AUC":"0.7500 \u00b1 0.0062",
+    "Test ROC-AUC":0.7538,
+    "Test PR-AUC":0.2312,
+    "P \/ R \/ F1 @ 0.50":"0.173 \/ 0.644 \/ 0.273",
+    "Tuned t*":0.62,
+    "P \/ R \/ F1 @ t*":"0.239 \/ 0.397 \/ 0.298",
+    "Log-Loss":0.5585,
+    "Brier Score":0.1877
+  },
+  {
+    "Model Name":"L1 Lasso Logistic Regression (C=0.05, balanced)",
+    "5-Fold CV ROC-AUC":"0.7498 \u00b1 0.0062",
+    "Test ROC-AUC":0.7529,
+    "Test PR-AUC":0.2321,
+    "P \/ R \/ F1 @ 0.50":"0.164 \/ 0.691 \/ 0.265",
+    "Tuned t*":0.68,
+    "P \/ R \/ F1 @ t*":"0.241 \/ 0.385 \/ 0.297",
+    "Log-Loss":0.5895,
+    "Brier Score":0.2018
+  },
+  {
+    "Model Name":"Vanilla Logistic Regression (C=1e4, balanced)",
+    "5-Fold CV ROC-AUC":"0.7491 \u00b1 0.0062",
+    "Test ROC-AUC":0.7523,
+    "Test PR-AUC":0.2315,
+    "P \/ R \/ F1 @ 0.50":"0.162 \/ 0.685 \/ 0.262",
+    "Tuned t*":0.66,
+    "P \/ R \/ F1 @ t*":"0.231 \/ 0.422 \/ 0.298",
+    "Log-Loss":0.5899,
+    "Brier Score":0.202
+  },
+  {
+    "Model Name":"L2 Ridge Logistic Regression (C=10.0, balanced)",
+    "5-Fold CV ROC-AUC":"0.7491 \u00b1 0.0062",
+    "Test ROC-AUC":0.7523,
+    "Test PR-AUC":0.2315,
+    "P \/ R \/ F1 @ 0.50":"0.162 \/ 0.685 \/ 0.262",
+    "Tuned t*":0.66,
+    "P \/ R \/ F1 @ t*":"0.231 \/ 0.422 \/ 0.298",
+    "Log-Loss":0.5899,
+    "Brier Score":0.202
+  },
+  {
+    "Model Name":"Decision Tree (max_depth=6, balanced)",
+    "5-Fold CV ROC-AUC":"0.7231 \u00b1 0.0045",
+    "Test ROC-AUC":0.7299,
+    "Test PR-AUC":0.2034,
+    "P \/ R \/ F1 @ 0.50":"0.163 \/ 0.615 \/ 0.258",
+    "Tuned t*":0.66,
+    "P \/ R \/ F1 @ t*":"0.216 \/ 0.383 \/ 0.276",
+    "Log-Loss":0.6039,
+    "Brier Score":0.2087
+  }
+]

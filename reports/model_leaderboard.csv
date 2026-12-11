@@ -1,0 +1,6 @@
+Model Name,5-Fold CV ROC-AUC,Test ROC-AUC,Test PR-AUC,P / R / F1 @ 0.50,Tuned t*,P / R / F1 @ t*,Log-Loss,Brier Score
+"Random Forest (150 trees, max_depth=12, balanced)",0.7500 ± 0.0062,0.7538,0.2312,0.173 / 0.644 / 0.273,0.62,0.239 / 0.397 / 0.298,0.5585,0.1877
+"L1 Lasso Logistic Regression (C=0.05, balanced)",0.7498 ± 0.0062,0.7529,0.2321,0.164 / 0.691 / 0.265,0.68,0.241 / 0.385 / 0.297,0.5895,0.2018
+"Vanilla Logistic Regression (C=1e4, balanced)",0.7491 ± 0.0062,0.7523,0.2315,0.162 / 0.685 / 0.262,0.66,0.231 / 0.422 / 0.298,0.5899,0.202
+"L2 Ridge Logistic Regression (C=10.0, balanced)",0.7491 ± 0.0062,0.7523,0.2315,0.162 / 0.685 / 0.262,0.66,0.231 / 0.422 / 0.298,0.5899,0.202
+"Decision Tree (max_depth=6, balanced)",0.7231 ± 0.0045,0.7299,0.2034,0.163 / 0.615 / 0.258,0.66,0.216 / 0.383 / 0.276,0.6039,0.2087
