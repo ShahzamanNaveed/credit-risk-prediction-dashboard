@@ -3,6 +3,7 @@
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
+from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import OneHotEncoder, StandardScaler, TargetEncoder
 
 
@@ -76,7 +77,11 @@ def build_preprocessor(X_sample: pd.DataFrame, high_card_threshold: int = 10) ->
             ),
             (
                 'high_card_target',
-                TargetEncoder(cv=5, smooth='auto', target_type='binary', random_state=42),
+                TargetEncoder(
+                    cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=42),
+                    smooth='auto',
+                    target_type='binary',
+                ),
                 high_card_cols,
             ),
         ],
